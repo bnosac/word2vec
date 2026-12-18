@@ -70,6 +70,7 @@ Some advice on the optimal set of parameters to use for training as defined by M
 \item{argument window: for skip-gram usually around 10, for cbow around 5}
 \item{argument sample: sub-sampling of frequent words: can improve both accuracy and speed for large data sets (useful values are in range 0.001 to 0.00001)}
 }
+Reproducibility: the random initialisation of the embeddings as well as the seed of the random number generator of each training thread are drawn from R's random number generator. Use \code{set.seed} before calling \code{word2vec} to obtain the same embeddings for the same data. Note that this only gives identical results with \code{threads = 1} as with multiple threads, the threads update the embeddings concurrently in a non-deterministic order.
 }
 \note{
 Some notes on the tokenisation
