@@ -67,6 +67,8 @@ Rcpp::List w2v_train(Rcpp::List texts_,
   trainSettings.iterations = iterations;
   trainSettings.alpha = alpha;
   trainSettings.withSG = withSG;
+  // seed of the training threads, drawn from R's random number generator such that set.seed gives reproducible results
+  trainSettings.seed = static_cast<uint64_t>(Rcpp::runif(1, 0.0, 4294967295.0)[0]);
   trainSettings.wordDelimiterChars = wordDelimiterChars;
   trainSettings.endOfSentenceChars = endOfSentenceChars;
   Rcpp::XPtr<w2v::w2vModel_t> model(new w2v::w2vModel_t(), true);
